@@ -2,8 +2,11 @@ version: "3.1"
 
 services: 
     comfortZone:
+        # Replace 'image' with 'build' to build from local Dockerfile
         image: comfortzone
+        # platform: linux/amd64
         restart: always
+        pull_policy: never
         volumes: 
             - ../static:/go/bin/static
         environment: 
@@ -11,19 +14,28 @@ services:
         ports: 
             - "80:8080"
         depends_on: 
-            - redis
-            - mysql
+            redis:
+                condition: service_healthy
+            mysql:
+                condition: service_healthy
     
     redis:
         image: redis:latest
+        platform: linux/amd64  # 指定使用amd64架构
         restart: always
         volumes: 
             - ../redis-data:/data
         environment: 
             - TZ=Asia/Shanghai
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 5s
+            timeout: 3s
+            retries: 3
 
     mysql:
         image: mysql:5.7
+        platform: linux/amd64  # 指定使用amd64架构
         restart: always
         volumes: 
             - ../mysql-data:/var/lib/mysql
@@ -35,9 +47,14 @@ services:
         environment: 
             MYSQL_DATABASE: comfort_zone
             MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            interval: 5s
+            timeout: 3s
+            retries: 5
 
-
+# 修改网络配置，避免使用外部网络依赖
 networks: 
     default:
-        external: 
-            name: comfortZone
+        driver: bridge
+        name: comfortZone

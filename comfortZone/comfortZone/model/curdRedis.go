@@ -2,6 +2,7 @@ package model
 
 import (
 	"fmt"
+	"path/filepath"
 	"strconv"
 	"time"
 
@@ -195,26 +196,51 @@ func addCurSources() {
 	redisClient.Set("sourceSize", szstr, 0)
 }
 
+// 修改newSource函数，添加缩略图信息
 func newSource(sourceName, realName string) {
 	dbkey := "source@" + sourceName
 	maps := make(map[string]interface{})
 	maps["realName"] = realName
 	maps["postTime"] = time.Now().Format(`2006-01-02 15:04:05`)
 	maps["liked"] = "0"
+	// 存储缩略图路径
+	maps["thumbnailPath"] = sourceName + "_thumb"
 	redisClient.HMSet(dbkey, maps)
 }
 
+// 修改readSource函数，读取缩略图路径
 func readSource(sourceID string) PublicPhotoInfo {
 	dbKey := "source@" + sourceID
-	maps, err := redisClient.HMGet(dbKey, "realName", "postTime", "liked").Result()
+	maps, err := redisClient.HMGet(dbKey, "realName", "postTime", "liked", "thumbnailPath").Result()
 	if err != nil {
 		fmt.Println(err)
 	}
-	liked, _ := strconv.Atoi(maps[2].(string))
+
+	liked := 0
+	if len(maps) > 2 && maps[2] != nil {
+		liked, _ = strconv.Atoi(maps[2].(string))
+	}
+
+	thumbnailUrl := sourceID + "_thumb" // 默认值，以防thumbnailPath不存在
+	if len(maps) > 3 && maps[3] != nil {
+		thumbnailUrl = maps[3].(string)
+	}
+
+	// Add nil checks for RealName and PostTime
+	var realName, postTime string
+	if len(maps) > 0 && maps[0] != nil {
+		realName = maps[0].(string)
+	}
+	if len(maps) > 1 && maps[1] != nil {
+		postTime = maps[1].(string)
+	}
+
+	// 确保返回完整的图片路径
 	return PublicPhotoInfo{
-		IdName:   sourceID,
-		RealName: maps[0].(string),
-		PostTime: maps[1].(string),
-		Liked:    liked,
+		IdName:       "/static/PublicPhotoes/" + filepath.Base(sourceID),
+		ThumbnailUrl: "/static/PublicPhotoes/" + filepath.Base(thumbnailUrl),
+		RealName:     realName,
+		PostTime:     postTime,
+		Liked:        liked,
 	}
 }

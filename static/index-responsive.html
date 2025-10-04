@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="full-height">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="icon" href="static/img/icon.gif" type="image/gif" sizes="32x32">
+
+    <!-- Modern CSS Stack -->
+    <link rel="stylesheet" href="static/css/responsive-base.css">
+    <link rel="stylesheet" href="static/css/responsive-index.css">
+
+    <!-- Legacy JS (can be modernized later) -->
+    <script src="static/js/jquery-3.4.1.min.js"></script>
+    <script src="static/js/popper.min.js"></script>
+    <script src="static/js/bootstrap.min.js"></script>
+    <script src="static/js/index.js"></script>
+
+    <title>Comfort Zone - Modern</title>
+</head>
+
+<body>
+    <!-- Modern Navigation -->
+    <nav class="navbar-modern">
+        <div class="container">
+            <!-- Logo Section -->
+            <div class="navbar-brand flex items-center">
+                <img src="static/img/mouse.svg" class="logo-img" alt="Logo">
+                <span class="brand-text">Comfort Zone</span>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="navbar-menu" id="navbarMenu">
+                <ul class="nav-links flex flex-col md:flex-row">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <span class="nav-icon">🏠</span>
+                            <span class="nav-text">INDEX</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="toggleBoard();">
+                            <span class="nav-icon">💬</span>
+                            <span class="nav-text">BOARD</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="gallery();">
+                            <span class="nav-icon">🖼️</span>
+                            <span class="nav-text">GALLERY</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="passwordp();">
+                            <span class="nav-icon">🔐</span>
+                            <span class="nav-text">PASSWORD</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Actions Menu -->
+                <div class="nav-actions">
+                    <div class="dropdown" id="actionsDropdown">
+                        <button class="dropdown-toggle" onclick="toggleDropdown();">
+                            <img src="static/img/plus.svg" alt="Add" class="add-icon">
+                        </button>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <!-- Hidden file inputs -->
+                            <form id="addPublicPhotoesForm" style="display: none;" enctype="multipart/form-data">
+                                <input type="file" id="addPublicPhotoesFileInput" multiple
+                                       onchange="uploadPublicPhotosToBack(this);" name="publicPhotoes"
+                                       accept="image/jpeg,image/gif,image/png,image/webp" />
+                            </form>
+                            <form id="addPrivatePhotoesForm" style="display: none;" enctype="multipart/form-data">
+                                <input type="file" id="addPrivatePhotoesFileInput" multiple
+                                       accept="image/jpeg,image/gif,image/png,image/webp" />
+                            </form>
+                            <form id="addPublicVoiceForm" style="display: none;" enctype="multipart/form-data">
+                                <input type="file" id="addPublicVoiceFileInput" multiple
+                                       onchange="uploadPublicVoiceToBack(this);"
+                                       accept="audio/*" />
+                            </form>
+
+                            <!-- Menu items -->
+                            <a class="dropdown-item" onclick="uploadPublicPhotoes();">
+                                <span class="item-icon">📸</span>
+                                <span>Add Public Photos</span>
+                            </a>
+                            <a class="dropdown-item" onclick="uploadPrivatePhotoes();">
+                                <span class="item-icon">🔒</span>
+                                <span>Add Private Photos</span>
+                            </a>
+                            <a class="dropdown-item" onclick="uploadPublicVoice();">
+                                <span class="item-icon">🎵</span>
+                                <span>Add Public Voice</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modern Board Modal -->
+    <div class="modal-modern" id="boardModal">
+        <div class="modal-content-modern">
+            <div class="modal-header">
+                <h2 class="modal-title">Message Board</h2>
+                <button class="modal-close" onclick="toggleBoard();" aria-label="Close">
+                    <span class="close-icon">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="board-container">
+                    <!-- Comments Display Area -->
+                    <div class="comments-section" id="commentsSection">
+                        <div class="loading-spinner" id="commentsLoader">
+                            <div class="spinner"></div>
+                            <p>Loading comments...</p>
+                        </div>
+                    </div>
+
+                    <!-- Comment Input Area -->
+                    <div class="comment-input-section">
+                        <div class="input-group">
+                            <textarea
+                                class="form-control"
+                                id="textareaContents"
+                                placeholder="Share your thoughts..."
+                                rows="3"
+                                maxlength="500"></textarea>
+                            <div class="input-actions">
+                                <span class="char-counter" id="charCounter">0/500</span>
+                                <button class="btn btn-primary" onclick="sendComment();">
+                                    <span class="btn-icon">💬</span>
+                                    <span>Post Comment</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section with Carousel -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Modest & Cautious</h1>
+                    <p class="hero-subtitle">Your personal space for sharing memories</p>
+                </div>
+
+                <!-- Modern Carousel -->
+                <div class="carousel-container" id="heroCarousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Slides will be dynamically loaded -->
+                        <div class="carousel-slide active">
+                            <img src="static/pic/1.jpg" alt="Memory 1" class="carousel-image">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="static/pic/2.jpg" alt="Memory 2" class="carousel-image">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="static/pic/3.jpg" alt="Memory 3" class="carousel-image">
+                        </div>
+                    </div>
+
+                    <!-- Carousel Controls -->
+                    <button class="carousel-control prev" onclick="changeSlide(-1);" aria-label="Previous slide">
+                        <span class="control-icon">‹</span>
+                    </button>
+                    <button class="carousel-control next" onclick="changeSlide(1);" aria-label="Next slide">
+                        <span class="control-icon">›</span>
+                    </button>
+
+                    <!-- Carousel Indicators -->
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <button class="indicator active" onclick="goToSlide(0);" aria-label="Slide 1"></button>
+                        <button class="indicator" onclick="goToSlide(1);" aria-label="Slide 2"></button>
+                        <button class="indicator" onclick="goToSlide(2);" aria-label="Slide 3"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Features</h2>
+                    <p class="section-subtitle">Everything you need in one place</p>
+                </div>
+
+                <div class="features-grid grid grid-cols-1 md:grid-cols-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">🖼️</div>
+                        <h3 class="feature-title">Photo Gallery</h3>
+                        <p class="feature-description">Upload and organize your favorite memories with our intuitive gallery system.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3 class="feature-title">Message Board</h3>
+                        <p class="feature-description">Share thoughts and connect with others through our real-time comment system.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔐</div>
+                        <h3 class="feature-title">Secure Access</h3>
+                        <p class="feature-description">Your privacy matters with encrypted authentication and secure data storage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="actions-section">
+            <div class="container">
+                <div class="actions-grid grid grid-cols-2 md:grid-cols-4">
+                    <button class="action-card" onclick="gallery();">
+                        <span class="action-icon">📷</span>
+                        <span class="action-text">View Gallery</span>
+                    </button>
+                    <button class="action-card" onclick="toggleBoard();">
+                        <span class="action-icon">💭</span>
+                        <span class="action-text">Write Message</span>
+                    </button>
+                    <button class="action-card" onclick="uploadPublicPhotoes();">
+                        <span class="action-icon">➕</span>
+                        <span class="action-text">Add Photos</span>
+                    </button>
+                    <button class="action-card" onclick="passwordp();">
+                        <span class="action-icon">⚙️</span>
+                        <span class="action-text">Settings</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modern Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2024 Comfort Zone. Built with ❤️ for better user experience.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modern JavaScript -->
+    <script>
+        // Modern carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.indicator');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Auto-play carousel
+        setInterval(() => changeSlide(1), 5000);
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+            mobileMenuToggle.classList.toggle('active');
+        });
+
+        // Dropdown toggle
+        function toggleDropdown() {
+            const dropdown = document.getElementById('actionsDropdown');
+            const menu = document.getElementById('dropdownMenu');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('actionsDropdown');
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Character counter for textarea
+        const textarea = document.getElementById('textareaContents');
+        const charCounter = document.getElementById('charCounter');
+
+        if (textarea && charCounter) {
+            textarea.addEventListener('input', () => {
+                const length = textarea.value.length;
+                charCounter.textContent = `${length}/500`;
+
+                if (length > 450) {
+                    charCounter.style.color = '#ef4444';
+                } else if (length > 350) {
+                    charCounter.style.color = '#f59e0b';
+                } else {
+                    charCounter.style.color = '#6b7280';
+                }
+            });
+        }
+
+        // Legacy functions compatibility
+        function toogleBoard() { toggleBoard(); }
+
+        function toggleBoard() {
+            const modal = document.getElementById('boardModal');
+            modal.classList.toggle('active');
+
+            if (modal.classList.contains('active')) {
+                loadComments();
+            }
+        }
+
+        function loadComments() {
+            const commentsSection = document.getElementById('commentsSection');
+            // Show loading state
+            commentsSection.innerHTML = `
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading comments...</p>
+                </div>
+            `;
+
+            // Simulate loading comments (replace with actual API call)
+            setTimeout(() => {
+                commentsSection.innerHTML = `
+                    <div class="comments-list">
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-author">John Doe</span>
+                                <span class="comment-time">2 hours ago</span>
+                            </div>
+                            <div class="comment-content">
+                                <p>Welcome to the new Comfort Zone! The layout looks amazing on all devices.</p>
+                            </div>
+                        </div>
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-author">Jane Smith</span>
+                                <span class="comment-time">5 hours ago</span>
+                            </div>
+                            <div class="comment-content">
+                                <p>Love the responsive design! Works perfectly on my phone and desktop.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }, 1000);
+        }
+
+        function sendComment() {
+            const textarea = document.getElementById('textareaContents');
+            const content = textarea.value.trim();
+
+            if (!content) {
+                alert('Please enter a comment');
+                return;
+            }
+
+            // Simulate sending comment (replace with actual API call)
+            textarea.value = '';
+            charCounter.textContent = '0/500';
+
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'success-message';
+            successMsg.textContent = 'Comment posted successfully!';
+            document.body.appendChild(successMsg);
+
+            setTimeout(() => {
+                successMsg.remove();
+            }, 3000);
+
+            // Reload comments
+            loadComments();
+        }
+    </script>
+</body>
+</html>

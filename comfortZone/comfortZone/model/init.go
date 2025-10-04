@@ -15,7 +15,7 @@ func init() {
 	db, err = gorm.Open("mysql", "root:@tcp(mysql:3306)/comfort_zone?charset=utf8&parseTime=True&loc=Local")
 	if err != nil {
 		fmt.Println("data not opened, ", err)
-		return
+		// return
 	}
 	db.AutoMigrate(&UserInfo{})
 	redisClient = redis.NewClient(&redis.Options{

@@ -15,3 +15,11 @@ type Comment struct {
 	Username   string `json:"username"`
 	Content    string `json:"content"`
 }
+
+type PublicPhotoInfo struct {
+    IdName       string `json:"idName"`
+    ThumbnailUrl string `json:"thumbnailUrl"` // 添加缩略图URL字段
+    RealName     string `json:"realName"`
+    PostTime     string `json:"postTime"`
+    Liked        int    `json:"liked"`
+}

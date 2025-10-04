@@ -448,6 +448,124 @@
     .mbr-gallery .mbr-gallery-item--p1 {
       width: 100%; } }
   
+  /* 懒加载图片样式 */
+  .lazyload {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  position: relative;
+  }
+  
+  /* 图片骨架屏/占位图样式 */
+  /* 更彻底地移除图片边框和背景色 */
+  #galleryContent {
+  margin: 15px !important; /* 添加容器外间距 */
+  padding: 0 !important;
+  }
+  
+  /* 修改列间距，不再使用0边距 */
+  #galleryContent .col-lg-3, 
+  #galleryContent .col-md-4, 
+  #galleryContent .col-6 {
+  padding: 8px !important; /* 添加列内边距，这将作为图片之间的间距 */
+  margin: 0 !important;
+  }
+  
+  /* 保留d-block样式但移除margin:0 */
+  #galleryContent .d-block {
+  background-color: transparent !important;
+  padding: 0 !important;
+  /* 删除 margin: 0 !important; 这样可以保留一些间距 */
+  border: none !important;
+  box-shadow: none !important;
+  }
+  
+  /* 保留gallery-item样式但添加间距 */
+  .gallery-item {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 5px 10px 5px !important; /* 添加项目间间距 */
+  padding: 0 !important;
+  }
+  
+  /* 确保所有图片都没有边框 */
+  #galleryContent img {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  }
+  
+  /* 优化图片加载错误样式，移除红色边框 */
+  .image-error {
+  filter: grayscale(100%);
+  border: none !important;
+  background: transparent !important;
+  }
+  
+  /* 确保模态框中的图片也没有边框 */
+  .carousel-item img {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  }
+  
+  /* 移除任何可能的背景颜色 */
+  .mbr-gallery-item > div {
+  background: transparent !important;
+  border: none !important;
+  }
+  
   /*# sourceMappingURL=style.css.map */
+/* 确保模态框样式正确 */
+#lb-gallery3-t .modal-dialog {
+    width: auto !important;
+    max-width: 95% !important;
+    margin: 20px auto;
+}
+
+#galleryModalContent .carousel-item {
+    position: relative;
+    display: none; /* 默认隐藏所有item */
+    width: 100%;
+}
+
+#galleryModalContent .carousel-item.active {
+    display: block; /* 只显示活动的item */
+}
+
+#galleryModalContent img.carouselImg {
+    max-width: 100% !important;
+    max-height: 85vh !important;
+    object-fit: contain !important;
+    margin: 0 auto;
+}
+
+/* 改进加载动画显示位置 */
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 4px solid #3498db;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    z-index: 10;
+}
+
+/* 为轮播项添加相对定位，使加载动画居中 */
+.carousel-item {
+    position: relative;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
   
  

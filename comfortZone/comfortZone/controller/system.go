@@ -83,7 +83,7 @@ func checkAuthed(r *http.Request) bool {
 		// http.Redirect(w, r, "/index", http.StatusFound)
 		return true
 	}
-	fmt.Println("dude you cann't")
+	fmt.Println("dude you can't")
 
 	fmt.Println(err)
 	return false
