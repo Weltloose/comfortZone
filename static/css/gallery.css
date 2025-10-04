@@ -488,38 +488,42 @@
   padding: 0 !important;
   }
   
-  /* 确保所有图片都没有边框 */
+  /* 确保所有图片都没有边框，但保留圆角 */
   #galleryContent img {
   border: none !important;
-  border-radius: 0 !important;
+  border-radius: 8px !important;  /* 将0改为8px，设置圆角 */
   background: transparent !important;
   box-shadow: none !important;
   margin: 0 !important;
   padding: 0 !important;
   }
   
-  /* 优化图片加载错误样式，移除红色边框 */
-  .image-error {
-  filter: grayscale(100%);
-  border: none !important;
-  background: transparent !important;
+  /* 为gallery页面的所有缩略图添加圆角 - 增强版 */
+  #galleryContent .gallery-item img,
+  #galleryContent .col-lg-3 img,
+  #galleryContent .col-md-4 img,
+  #galleryContent .col-6 img {
+      border-radius: 8px !important;
+      -webkit-border-radius: 8px !important;
+      -moz-border-radius: 8px !important;
+      overflow: hidden;
   }
   
-  /* 确保模态框中的图片也没有边框 */
-  .carousel-item img {
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
+  /* 确保包含缩略图的容器也支持圆角，避免内容溢出 */
+  #galleryContent .gallery-item,
+  #galleryContent .col-lg-3,
+  #galleryContent .col-md-4,
+  #galleryContent .col-6 {
+      overflow: visible; /* 改为visible，允许圆角显示 */
   }
   
-  /* 移除任何可能的背景颜色 */
-  .mbr-gallery-item > div {
-  background: transparent !important;
-  border: none !important;
+  /* 为加载占位图也添加圆角，保持视觉一致性 */
+  #galleryContent .lazyload {
+      border-radius: 8px !important;
+      -webkit-border-radius: 8px !important;
+      -moz-border-radius: 8px !important;
   }
-  
-  /*# sourceMappingURL=style.css.map */
-/* 确保模态框样式正确 */
+
 #lb-gallery3-t .modal-dialog {
     width: auto !important;
     max-width: 95% !important;

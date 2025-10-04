@@ -72,3 +72,52 @@ li {
 #logoText {
     color: white;
 }
+
+/* 为所有幻灯片图片添加圆角和移除边框 - 增强版本 */
+#carousel-example-1z .carousel-inner .carousel-item img.rounded-custom,
+#carousel-example-1z .carousel-inner .carousel-item img.rounded-custom:hover,
+#carousel-example-1z .carousel-inner .carousel-item img.rounded-custom:focus {
+  border: 0 !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  padding: 0 !important;
+  outline: none !important;
+  border-radius: 12px !important;
+  -webkit-border-radius: 12px !important;
+  -moz-border-radius: 12px !important;
+}
+
+/* 确保Bootstrap的img-thumbnail类也被覆盖（作为额外保险） */
+#carousel-example-1z .carousel-inner .carousel-item img.img-thumbnail {
+  border: 0 !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  padding: 0 !important;
+  outline: none !important;
+  border-radius: 12px !important;
+  -webkit-border-radius: 12px !important;
+  -moz-border-radius: 12px !important;
+}
+
+/* 确保轮播容器也没有边框 */
+#carousel-example-1z .carousel-inner {
+  border: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+/* 确保轮播幻灯片容器也没有边框或背景 */
+#carousel-example-1z .carousel-item {
+  border: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+/* 确保父容器不会裁剪圆角 */
+#carouselContainer {
+  overflow: visible !important;
+}
