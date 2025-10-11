@@ -10,5 +10,5 @@ require (
 	github.com/jinzhu/gorm v1.9.11
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/urfave/negroni v1.0.0
-	golang.org/x/text v0.3.6 // indirect
+	golang.org/x/text v0.3.8 // indirect
 )
