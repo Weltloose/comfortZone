@@ -1,9 +1,9 @@
 version: "3.1"
 
 services: 
-    comfortZone:
+    comfortzone:
         # Replace 'image' with 'build' to build from local Dockerfile
-        image: comfortzone
+        build: .
         # platform: linux/amd64
         restart: always
         pull_policy: never
@@ -18,6 +18,8 @@ services:
                 condition: service_healthy
             mysql:
                 condition: service_healthy
+        networks:
+            - comfortZone_network
     
     redis:
         image: redis:latest
@@ -32,6 +34,8 @@ services:
             interval: 5s
             timeout: 3s
             retries: 3
+        networks:
+            - comfortZone_network
 
     mysql:
         image: mysql:5.7
@@ -52,9 +56,9 @@ services:
             interval: 5s
             timeout: 3s
             retries: 5
+        networks:
+            - comfortZone_network
 
-# 修改网络配置，避免使用外部网络依赖
-networks: 
-    default:
+networks:
+    comfortZone_network:
         driver: bridge
-        name: comfortZone
